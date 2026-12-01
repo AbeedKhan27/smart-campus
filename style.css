@@ -1,0 +1,364 @@
+
+/* Reusable Design Tokens */
+
+:root {
+    --primary-color: #4f46e5;
+    --bg-color: #f4f6fc;
+    --card-bg: #ffffff;
+    --text-color: #20243a;
+    --muted-color: #687086;
+    --border-color: #e3e6f0;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    --spacing: 20px;
+}
+
+/* Dark Theme */
+
+[data-theme="dark"] {
+    --primary-color: #a5a0ff;
+    --bg-color: #151827;
+    --card-bg: #22273a;
+    --text-color: #f2f3fa;
+    --muted-color: #b5bbd0;
+    --border-color: #383e54;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Basic Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-size: 20px;
+}
+
+.logo span {
+    color: var(--muted-color);
+    font-size: 12px;
+}
+
+.navigation {
+    display: flex;
+    gap: 25px;
+}
+
+.navigation a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: var(--primary-color);
+}
+
+/* Theme Button */
+
+.theme-btn {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    background: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Main Container */
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* Welcome Section */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    animation: appear 0.7s ease both;
+}
+
+.subtitle {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: var(--muted-color);
+    line-height: 1.6;
+}
+
+.welcome-icon {
+    font-size: 65px;
+}
+
+/* Dashboard Grid */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing);
+}
+
+/* Individual Cards */
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    container-type: inline-size;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+    animation: appear 0.7s ease both;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.14);
+}
+
+/* Card Icons */
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--primary-color);
+    background: var(--bg-color);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted-color);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card a {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* :has() Selector */
+
+.card:has(.tag) {
+    border-top: 4px solid var(--primary-color);
+}
+
+.card:has(a:hover) {
+    background: var(--bg-color);
+}
+
+/* Container Query */
+
+@container (max-width: 350px) {
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+}
+
+/* Notice Section */
+
+.notice {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--card-bg);
+    border-left: 5px solid var(--primary-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.notice h2 {
+    margin-bottom: 10px;
+}
+
+.notice p {
+    color: var(--muted-color);
+    line-height: 1.6;
+}
+
+/* Entrance Animation */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted-color);
+    border-top: 1px solid var(--border-color);
+    margin-top: 35px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .logo h2 {
+        font-size: 17px;
+    }
+
+    .theme-btn {
+        padding: 8px 10px;
+    }
+}
+
+/* Accessibility: Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
